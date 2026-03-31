@@ -64,9 +64,21 @@ const Projects = () => {
             >
               <TiltCard>
                 <div className="glass-card p-6 h-full">
-                  <span className="text-xs text-cyan-400 border border-cyan-400/30 px-2 py-1 rounded-full">
-                    {project.category}
-                  </span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-cyan-400 border border-cyan-400/30 px-2 py-1 rounded-full">
+                      {project.category}
+                    </span>
+                    {'link' in project && project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-violet-400 hover:text-violet-300 transition-colors"
+                      >
+                        Visit Live &rarr;
+                      </a>
+                    )}
+                  </div>
                   <h3 className="text-xl font-semibold text-white mt-4 mb-3">
                     {project.title}
                   </h3>
