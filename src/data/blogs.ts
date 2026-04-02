@@ -11,6 +11,10 @@ import ethernaut from '../../blogs/07-ethernaut-ctf-writeups.md?raw';
 import neodym from '../../blogs/08-neodym-ctf-defi-exploits.md?raw';
 import aptosIndexer from '../../blogs/09-building-aptos-aave-indexer.md?raw';
 import lendingProtocol from '../../blogs/10-building-lending-protocol.md?raw';
+import smarttableRegister from '../../blogs/11-aave-aptos-smarttable-register.md?raw';
+import bitmapEncoding from '../../blogs/12-aave-bitmap-encoding.md?raw';
+import healthFactor from '../../blogs/13-aave-health-factor-liquidation.md?raw';
+import utilisationRatio from '../../blogs/14-aave-utilisation-ratio-interest-rates.md?raw';
 
 export interface BlogMeta {
   slug: string;
@@ -79,6 +83,10 @@ function categorize(slug: string): string {
   if (slug.includes('neodym')) return 'Smart Contract Security';
   if (slug.includes('indexer')) return 'Blockchain';
   if (slug.includes('lending')) return 'DeFi';
+  if (slug.includes('smarttable')) return 'DeFi';
+  if (slug.includes('bitmap')) return 'DeFi';
+  if (slug.includes('health-factor')) return 'DeFi';
+  if (slug.includes('utilisation')) return 'DeFi';
   return 'Blockchain';
 }
 
@@ -102,6 +110,10 @@ const rawFiles: { filename: string; content: string; date: string }[] = [
   { filename: '08-neodym-ctf-defi-exploits.md', content: neodym, date: '2025-07-02' },
   { filename: '09-building-aptos-aave-indexer.md', content: aptosIndexer, date: '2025-09-15' },
   { filename: '10-building-lending-protocol.md', content: lendingProtocol, date: '2025-11-28' },
+  { filename: '11-aave-aptos-smarttable-register.md', content: smarttableRegister, date: '2026-03-10' },
+  { filename: '12-aave-bitmap-encoding.md', content: bitmapEncoding, date: '2026-03-10' },
+  { filename: '13-aave-health-factor-liquidation.md', content: healthFactor, date: '2026-03-10' },
+  { filename: '14-aave-utilisation-ratio-interest-rates.md', content: utilisationRatio, date: '2026-03-10' },
 ];
 
 const staticBlogs: BlogMeta[] = rawFiles.map(({ filename, content, date }) => {

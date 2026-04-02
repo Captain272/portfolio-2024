@@ -75,6 +75,12 @@ const Header = () => {
             >
               Blogs
             </Link>
+            <Link
+              to="/dashboard"
+              className="text-gray-300 hover:text-cyan-400 transition-colors text-sm"
+            >
+              Dashboard
+            </Link>
             <button
               onClick={() => scrollToSection('contact')}
               className="text-gray-300 hover:text-cyan-400 transition-colors text-sm"
@@ -146,6 +152,13 @@ const Header = () => {
               className="block text-gray-300 hover:text-cyan-400 transition-colors"
             >
               Blogs
+            </Link>
+            <Link
+              to="/dashboard"
+              onClick={() => setIsMenuOpen(false)}
+              className="block text-gray-300 hover:text-cyan-400 transition-colors"
+            >
+              Dashboard
             </Link>
             <button
               onClick={() => scrollToSection('contact')}

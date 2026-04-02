@@ -10,6 +10,7 @@ import BlogPage from './pages/BlogPage';
 import BlogPost from './pages/BlogPost';
 import AboutPage from './pages/AboutPage';
 import AdminPage from './pages/AdminPage';
+import DashboardPage from './pages/DashboardPage';
 import Background from './components/Background';
 import LoadingScreen from './components/LoadingScreen';
 import { ThemeProvider } from './context/ThemeContext';
@@ -68,6 +69,7 @@ function App() {
               <Route path="/blogs/:slug" element={<BlogPost />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/admin" element={<AdminPage />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
             </Routes>
           </div>
         </div>
