@@ -115,6 +115,20 @@ export const skills = {
 
 export const projects = [
   {
+    title: "Agentic AI Engineering — Field Guide",
+    description: "Interactive, beginner-friendly companion to a 9-phase, research-grade textbook on building production AI agents — async Python foundations, RAG, tool use, MCP, memory, multi-agent orchestration, and guardrails. Progress-tracked, quiz-style recall checks, self-contained no-build HTML.",
+    tech: ["Interactive Docs", "Vanilla JS", "LocalStorage", "AI Agents"],
+    category: "AI / Interactive Guide",
+    link: "/guides/agentic-ai-field-guide.html",
+  },
+  {
+    title: "MLOps & Production ML Systems — Field Guide",
+    description: "Interactive companion to a 9-phase textbook on production ML infrastructure — GPU internals, distributed training, and the modern LLM inference stack (PagedAttention, continuous batching, quantization, multi-LoRA serving). Progress-tracked, quiz-style recall checks, self-contained no-build HTML.",
+    tech: ["Interactive Docs", "Vanilla JS", "LocalStorage", "MLOps", "LLM Serving"],
+    category: "AI / Interactive Guide",
+    link: "/guides/mlops-field-guide.html",
+  },
+  {
     title: "Hamhey — Relocation Platform",
     description: "Live data platform serving 500+ monthly users. Owned both backend and frontend end-to-end: designed PostgreSQL schema with indexing on AWS RDS, built React/Next.js interfaces, scalable REST APIs, LangGraph-powered AI data pipeline, MongoDB for async chat processing, and full CI/CD from Git to Vercel.",
     tech: ["Next.js", "React", "PostgreSQL", "AWS RDS", "MongoDB", "LangGraph", "CI/CD"],

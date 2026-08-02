@@ -1,0 +1,674 @@
+<title>Agentic AI Engineering — A Field Guide</title>
+<style>
+  :root {
+    --paper: #EEF2F1;
+    --paper-grid: #DFE7E7;
+    --ink: #16324F;
+    --ink-soft: #4A6478;
+    --line: #6FA0B8;
+    --accent: #C8622A;
+    --accent-soft: #E9DCCF;
+    --panel: #F8FBFB;
+    --panel-border: #C9D8DD;
+    --shadow: rgba(22, 50, 79, 0.10);
+    --good: #3F7D57;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0C1E30;
+      --paper-grid: #122A42;
+      --ink: #E4EEF3;
+      --ink-soft: #9FBACB;
+      --line: #4F8AAA;
+      --accent: #F2A25C;
+      --accent-soft: #2B2419;
+      --panel: #12293F;
+      --panel-border: #234258;
+      --shadow: rgba(0, 0, 0, 0.35);
+      --good: #6FB98A;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0C1E30;
+    --paper-grid: #122A42;
+    --ink: #E4EEF3;
+    --ink-soft: #9FBACB;
+    --line: #4F8AAA;
+    --accent: #F2A25C;
+    --accent-soft: #2B2419;
+    --panel: #12293F;
+    --panel-border: #234258;
+    --shadow: rgba(0, 0, 0, 0.35);
+    --good: #6FB98A;
+  }
+  :root[data-theme="light"] {
+    --paper: #EEF2F1;
+    --paper-grid: #DFE7E7;
+    --ink: #16324F;
+    --ink-soft: #4A6478;
+    --line: #6FA0B8;
+    --accent: #C8622A;
+    --accent-soft: #E9DCCF;
+    --panel: #F8FBFB;
+    --panel-border: #C9D8DD;
+    --shadow: rgba(22, 50, 79, 0.10);
+    --good: #3F7D57;
+  }
+
+  * { box-sizing: border-box; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  html { font-size: 17px; }
+  body {
+    margin: 0;
+    background:
+      linear-gradient(var(--paper-grid) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, var(--paper-grid) 1px, transparent 1px) 0 0 / 28px 28px,
+      var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    line-height: 1.6;
+  }
+
+  .font-display {
+    font-family: "Futura", "Avenir Next Condensed", "Century Gothic", "Trebuchet MS", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .font-mono {
+    font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  }
+
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* ---------- progress bar ---------- */
+  #progress-rail {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: 4px;
+    background: var(--panel-border);
+  }
+  #progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+
+  /* ---------- shell ---------- */
+  .shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 56px) 100px;
+  }
+
+  header.hero {
+    padding: clamp(40px, 7vw, 76px) 0 40px;
+    border-bottom: 1px solid var(--panel-border);
+    margin-bottom: 8px;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    color: var(--line);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow .dash { width: 34px; height: 1px; background: var(--line); display: inline-block; }
+  h1.title {
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    line-height: 1.05;
+    margin: 0 0 18px;
+    text-wrap: balance;
+    max-width: 14ch;
+  }
+  .subtitle {
+    max-width: 56ch;
+    color: var(--ink-soft);
+    font-size: 1.08rem;
+    margin: 0 0 28px;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+  .meta-row span { display: flex; align-items: center; gap: 8px; }
+  .meta-row b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- layout: rail + content ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+    margin-top: 44px;
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  nav.spine {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+  }
+  @media (max-width: 860px) {
+    nav.spine {
+      position: static;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    nav.spine ol { display: flex; gap: 4px; border-left: none; }
+    nav.spine li { padding-left: 0; }
+    nav.spine li::before, nav.spine li::after { display: none; }
+    nav.spine a { white-space: nowrap; padding: 8px 12px; border: 1px solid var(--panel-border); border-radius: 999px; }
+  }
+  nav.spine ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--panel-border);
+  }
+  nav.spine li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 4px;
+  }
+  nav.spine li::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 12px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--line);
+  }
+  nav.spine li[data-done="true"]::before {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  nav.spine a {
+    display: block;
+    padding: 8px 10px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.82rem;
+    line-height: 1.3;
+    border-radius: 6px;
+  }
+  nav.spine a:hover { color: var(--ink); background: var(--panel); }
+  nav.spine .n { font-family: "SF Mono", Menlo, monospace; color: var(--line); margin-right: 6px; }
+
+  /* ---------- how-to strip ---------- */
+  .howto {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--panel-border);
+    border: 1px solid var(--panel-border);
+    margin: 36px 0 0;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 700px) { .howto { grid-template-columns: 1fr; } }
+  .howto div { background: var(--panel); padding: 16px 18px; }
+  .howto b { display: block; font-size: 0.7rem; color: var(--line); margin-bottom: 6px; letter-spacing: 0.06em; text-transform: uppercase; font-family: "SF Mono", Menlo, monospace; }
+
+  /* ---------- loop diagram ---------- */
+  .diagram {
+    margin: 56px 0 8px;
+    padding: 30px clamp(14px, 3vw, 34px);
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    box-shadow: 0 1px 0 var(--shadow);
+  }
+  .diagram .cap {
+    font-size: 0.72rem;
+    color: var(--line);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 22px;
+  }
+  .loop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .loop .node {
+    border: 1px solid var(--line);
+    padding: 14px 16px;
+    min-width: 128px;
+    text-align: center;
+    font-size: 0.8rem;
+    background: var(--paper);
+  }
+  .loop .node .k { display: block; font-family: "SF Mono", Menlo, monospace; font-size: 0.65rem; color: var(--accent); margin-bottom: 4px; letter-spacing: 0.05em; }
+  .loop .arrow { color: var(--line); font-size: 1.3rem; padding: 0 4px; }
+  .loop .arrow.wrap { flex-basis: 100%; text-align: center; opacity: 0.7; font-size: 0.78rem; font-family: "SF Mono", Menlo, monospace; margin-top: 4px; }
+
+  /* ---------- phase sections ---------- */
+  section.phase {
+    padding: 54px 0 10px;
+    border-top: 1px solid var(--panel-border);
+    scroll-margin-top: 24px;
+  }
+  section.phase:first-of-type { border-top: none; }
+
+  .phase-eyebrow {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 0.72rem;
+    color: var(--line);
+    margin-bottom: 10px;
+  }
+  .phase h2 {
+    font-size: clamp(1.35rem, 3vw, 1.7rem);
+    margin: 0 0 20px;
+    text-wrap: balance;
+    max-width: 30ch;
+  }
+
+  .bigidea {
+    border-left: 3px solid var(--accent);
+    background: var(--panel);
+    padding: 16px 20px;
+    margin: 0 0 22px;
+    font-size: 1.02rem;
+    font-style: italic;
+    color: var(--ink);
+  }
+  .bigidea .tag {
+    display: block;
+    font-style: normal;
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .phase p.lede { max-width: 66ch; color: var(--ink-soft); margin: 0 0 22px; }
+
+  .concepts {
+    list-style: none;
+    margin: 0 0 26px;
+    padding: 0;
+    max-width: 66ch;
+    display: grid;
+    gap: 10px;
+  }
+  .concepts li {
+    position: relative;
+    padding-left: 20px;
+  }
+  .concepts li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 7px;
+    height: 7px;
+    background: var(--line);
+  }
+  .concepts b { color: var(--ink); }
+
+  details.quiz {
+    max-width: 66ch;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    margin-bottom: 18px;
+  }
+  details.quiz summary {
+    cursor: pointer;
+    padding: 13px 16px;
+    font-size: 0.86rem;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  details.quiz summary::-webkit-details-marker { display: none; }
+  details.quiz summary .q { font-weight: 600; }
+  details.quiz summary .toggle {
+    font-family: "SF Mono", Menlo, monospace;
+    color: var(--accent);
+    font-size: 0.72rem;
+    flex-shrink: 0;
+  }
+  details.quiz[open] summary .toggle::after { content: "HIDE"; }
+  details.quiz:not([open]) summary .toggle::after { content: "REVEAL"; }
+  details.quiz .a {
+    padding: 0 16px 16px;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    border-top: 1px dashed var(--panel-border);
+    margin-top: 2px;
+    padding-top: 12px;
+  }
+
+  .markrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 40px;
+  }
+  .markrow label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .markrow input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 17px;
+    height: 17px;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .markrow input[type="checkbox"]:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .markrow input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 4px;
+    height: 9px;
+    border: solid var(--paper);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .markrow input[type="checkbox"]:checked ~ span { color: var(--good); }
+
+  /* ---------- footer ---------- */
+  footer {
+    margin-top: 70px;
+    padding-top: 30px;
+    border-top: 1px solid var(--panel-border);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  footer .companion { max-width: 44ch; }
+  footer .companion b { color: var(--ink); }
+
+  .reveal { opacity: 0; transform: translateY(10px); animation: rise 0.6s ease forwards; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<div id="progress-rail"><div id="progress-fill"></div></div>
+
+<div class="shell">
+
+  <header class="hero reveal">
+    <div class="eyebrow font-mono"><span class="dash"></span>FIELD GUIDE · COMPANION TO THE FULL TEXTBOOK</div>
+    <h1 class="title font-display">Agentic AI Engineering</h1>
+    <p class="subtitle">The nine ideas that turn a chatbot into a system that can plan, use tools, remember, and be trusted in production — explained in plain English, in about fifteen minutes.</p>
+    <div class="meta-row font-mono">
+      <span><b>9</b> stops</span>
+      <span><b>~15</b> min read</span>
+      <span><b>0</b> jargon left unexplained</span>
+    </div>
+  </header>
+
+  <div class="howto reveal">
+    <div><b>Read</b>the big idea in italics first — everything else in that phase just unpacks it.</div>
+    <div><b>Test yourself</b>tap "reveal" on the quick-check before you peek at the answer.</div>
+    <div><b>Track it</b>check off a phase once it clicks — your progress is saved on this device.</div>
+  </div>
+
+  <div class="diagram reveal">
+    <div class="cap font-mono">The shape every phase in this book is explaining a piece of</div>
+    <div class="loop">
+      <div class="node"><span class="k">1 · THINK</span>Model reads the goal + everything so far</div>
+      <span class="arrow">→</span>
+      <div class="node"><span class="k">2 · ACT</span>Model calls a tool (search, code, database…)</div>
+      <span class="arrow">→</span>
+      <div class="node"><span class="k">3 · OBSERVE</span>Tool result comes back as new information</div>
+      <span class="arrow wrap">↺ repeats until the model decides it's done, then answers ↺</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="spine font-display" id="spine" aria-label="Phase navigation">
+      <ol id="spine-list"></ol>
+    </nav>
+
+    <main id="phases">
+
+      <section class="phase" id="p1" data-title="Python + Async Engineering">
+        <div class="phase-eyebrow font-mono">PHASE 01 · WEEKS 1–3</div>
+        <h2>Python + Async Engineering</h2>
+        <div class="bigidea"><span class="tag">THE BIG IDEA</span>A good waiter serves ten tables by moving between them while food is cooking — not by standing at one table waiting for the kitchen. An agent needs the same skill.</div>
+        <p class="lede">Underneath the intelligence, an agent is an ordinary program that spends almost all of its time <em>waiting</em>: waiting for the model to answer, waiting for a tool's reply, waiting for a database. If that waiting freezes the whole program, your agent can only do one thing at a time, ever.</p>
+        <ul class="concepts">
+          <li><b>Async programming</b> lets one program juggle many waits at once, instead of one at a time.</li>
+          <li><b>HTTP APIs</b> are how your code actually talks to the model and to tools — status codes, retries, and timeouts are not optional extras.</li>
+          <li><b>FastAPI</b> is the standard way to wrap all of this into a service other things can call.</li>
+        </ul>
+        <details class="quiz">
+          <summary><span class="q">Quick check — why can't an agent just run one step at a time?</span><span class="toggle font-mono"></span></summary>
+          <div class="a">Because almost every step involves waiting on a network reply (the model, a search API, a database). Doing that one-at-a-time means your program sits idle for most of its life. Async lets it start the next thing while still waiting on the last one.</div>
+        </details>
+        <div class="markrow"><label><input aria-label="Mark Phase 01 as understood" data-phase="p1" type="checkbox"/><span>Mark as understood</span></label></div>
+      </section>
+
+      <section class="phase" id="p2" data-title="The Mental Model of an LLM">
+        <div class="phase-eyebrow font-mono">PHASE 02 · WEEK 4</div>
+        <h2>The Mental Model of an LLM</h2>
+        <div class="bigidea"><span class="tag">THE BIG IDEA</span>An LLM is a brilliant writer locked in a windowless room, guessing the next word based on everything they read before a specific date — not a search engine with a chat window.</div>
+        <p class="lede">Most agent bugs are actually misunderstandings about what the model is. It doesn't "know" things the way a database does — it predicts the statistically likely next word. That single fact explains why it makes things up, why the same question gets different answers, and why it has no idea what happened after its training cutoff.</p>
+        <ul class="concepts">
+          <li><b>Frozen snapshot:</b> the model doesn't learn from your conversation — it's the same fixed weights every time.</li>
+          <li><b>Prediction, not retrieval:</b> confident-sounding answers can still be wrong, because "sounds right" is exactly what the model was trained to produce.</li>
+          <li><b>Benchmarks over vibes:</b> reading real evaluation scores beats trusting a demo or a marketing claim.</li>
+        </ul>
+        <details class="quiz">
+          <summary><span class="q">Quick check — why does the same prompt sometimes get a different answer?</span><span class="toggle font-mono"></span></summary>
+          <div class="a">The model samples from a probability distribution over possible next words rather than always picking the single most likely one. That controlled randomness (temperature) is what makes it feel creative — and also what makes it non-deterministic.</div>
+        </details>
+        <div class="markrow"><label><input aria-label="Mark Phase 02 as understood" data-phase="p2" type="checkbox"/><span>Mark as understood</span></label></div>
+      </section>
+
+      <section class="phase" id="p3" data-title="Prompt Engineering & API Access">
+        <div class="phase-eyebrow font-mono">PHASE 03 · WEEKS 5–7</div>
+        <h2>Prompt Engineering &amp; API Access</h2>
+        <div class="bigidea"><span class="tag">THE BIG IDEA</span>The chat app is a fancy restaurant menu; the raw API is the kitchen. You get exactly what you order — no hidden extras, no house rules you didn't write yourself.</div>
+        <p class="lede">Consumer chat apps quietly add a system prompt, safety rules, and built-in tools you never see. The API gives you a blank page — which means good results are entirely up to how clearly you write your instructions.</p>
+        <ul class="concepts">
+          <li><b>Structure beats vibes:</b> clear roles (system / user / assistant), explicit formatting requests, and examples all measurably improve output.</li>
+          <li><b>Show, don't just tell:</b> a couple of good examples in the prompt often beats a longer written instruction.</li>
+          <li><b>Cost is a design constraint:</b> prompt caching and careful context size keep a working prototype affordable at scale.</li>
+        </ul>
+        <details class="quiz">
+          <summary><span class="q">Quick check — why does the API "feel dumber" than the chat app at first?</span><span class="toggle font-mono"></span></summary>
+          <div class="a">It isn't dumber — it's bare. The chat app's hidden system prompt, safety scaffolding, and built-in tools (web search, code execution) are gone unless you add your own equivalents.</div>
+        </details>
+        <div class="markrow"><label><input aria-label="Mark Phase 03 as understood" data-phase="p3" type="checkbox"/><span>Mark as understood</span></label></div>
+      </section>
+
+      <section class="phase" id="p4" data-title="RAG + Evaluation">
+        <div class="phase-eyebrow font-mono">PHASE 04 · WEEKS 8–12</div>
+        <h2>RAG + Evaluation</h2>
+        <div class="bigidea"><span class="tag">THE BIG IDEA</span>An open-book exam beats a closed-book one — as long as you hand the model the right pages, not the whole library.</div>
+        <p class="lede">A model has never seen your private documents, this morning's data, or anything after its training cutoff. RAG (Retrieval-Augmented Generation) fetches the relevant pieces of your own knowledge and hands them to the model right before it answers — and evaluation is how you prove it actually worked, instead of just looking like it did on three demo questions.</p>
+        <ul class="concepts">
+          <li><b>Chunking:</b> documents get split into bite-sized, searchable pieces — done badly, this alone breaks everything downstream.</li>
+          <li><b>Embeddings + vector search:</b> text gets turned into numbers so "similar meaning" becomes "nearby in space."</li>
+          <li><b>Evaluation is not optional:</b> untested RAG looks great in a demo and fails silently on the other 95% of real questions.</li>
+        </ul>
+        <details class="quiz">
+          <summary><span class="q">Quick check — why can't you just fine-tune the model on your documents instead?</span><span class="toggle font-mono"></span></summary>
+          <div class="a">Fine-tuning is slow, expensive, and bad at memorizing exact facts precisely — it's better at teaching style and behavior. RAG updates instantly (add a document, it's searchable) and lets you show exactly which source an answer came from.</div>
+        </details>
+        <div class="markrow"><label><input aria-label="Mark Phase 04 as understood" data-phase="p4" type="checkbox"/><span>Mark as understood</span></label></div>
+      </section>
+
+      <section class="phase" id="p5" data-title="Tools, MCP & Single Agents">
+        <div class="phase-eyebrow font-mono">PHASE 05 · WEEKS 13–16</div>
+        <h2>Tools, MCP &amp; Single Agents</h2>
+        <div class="bigidea"><span class="tag">THE BIG IDEA</span>Give the brilliant writer a phone, a calculator, and a pair of hands — that's the entire difference between "generative AI" and an "agent."</div>
+        <p class="lede">Tool use (function calling) is the one mechanism that turns a text generator into something that can search the web, query a database, or run code. Everything else in agent-building — ReAct loops, MCP, LangChain — is orchestration built on top of this single idea.</p>
+        <ul class="concepts">
+          <li><b>Narrow, well-named tools</b> the model can reason about beat one giant do-everything tool.</li>
+          <li><b>MCP</b> is a shared standard so any agent can plug into any tool, like a universal power outlet instead of a different charger per country.</li>
+          <li><b>Humans stay in the loop</b> for anything risky — sending money, deleting data, emailing a customer.</li>
+        </ul>
+        <details class="quiz">
+          <summary><span class="q">Quick check — what actually makes something an "agent" rather than a chatbot?</span><span class="toggle font-mono"></span></summary>
+          <div class="a">The ability to take real actions in a loop — call a tool, see the result, decide what to do next — rather than just producing one block of text and stopping.</div>
+        </details>
+        <div class="markrow"><label><input aria-label="Mark Phase 05 as understood" data-phase="p5" type="checkbox"/><span>Mark as understood</span></label></div>
+      </section>
+
+      <section class="phase" id="p6" data-title="Memory & Context Engineering">
+        <div class="phase-eyebrow font-mono">PHASE 06 · WEEKS 17–19</div>
+        <h2>Memory &amp; Context Engineering</h2>
+        <div class="bigidea"><span class="tag">THE BIG IDEA</span>The context window is a desk, not a filing cabinet. It can only hold so many papers, and what you pile on it — and where — changes what actually gets read.</div>
+        <p class="lede">"The agent is dumb" is almost always "the agent forgot," and forgetting is almost always a design problem, not a model problem. Facts buried in the middle of a long conversation get less attention than facts at the start or end — so what you keep on the desk, and how you tidy it, is a real engineering skill.</p>
+        <ul class="concepts">
+          <li><b>Short-term memory</b> (this conversation) needs different handling than <b>long-term memory</b> (everything the agent should remember about you, forever).</li>
+          <li><b>The "lost in the middle" problem:</b> information buried mid-context is easy for the model to under-weight.</li>
+          <li><b>Compress, don't just delete:</b> summarizing old context preserves the gist without spending every token on it forever.</li>
+        </ul>
+        <details class="quiz">
+          <summary><span class="q">Quick check — is the context window the same thing as memory?</span><span class="toggle font-mono"></span></summary>
+          <div class="a">No — it's working memory for a single request, wiped clean the moment the call ends unless you deliberately re-supply it. Real "memory" across sessions has to be built as a separate storage-and-retrieval system.</div>
+        </details>
+        <div class="markrow"><label><input aria-label="Mark Phase 06 as understood" data-phase="p6" type="checkbox"/><span>Mark as understood</span></label></div>
+      </section>
+
+      <section class="phase" id="p7" data-title="Multi-Agent Orchestration">
+        <div class="phase-eyebrow font-mono">PHASE 07 · WEEKS 20–22</div>
+        <h2>Multi-Agent Orchestration</h2>
+        <div class="bigidea"><span class="tag">THE BIG IDEA</span>One skilled generalist beats a committee for most jobs. Only hire a team once the task genuinely needs different specialists talking to each other.</div>
+        <p class="lede">Splitting work across multiple agents multiplies latency, cost, and ways for things to go quietly wrong — for a payoff that only shows up in a narrow slice of real tasks. This phase is as much about resisting multi-agent architecture as it is about building one correctly.</p>
+        <ul class="concepts">
+          <li><b>The 80% rule:</b> a single agent with good tools and a clear prompt solves most tasks alone.</li>
+          <li><b>Go multi-agent</b> when steps genuinely need different prompts, tools, or ways of reasoning — not because it "feels" more sophisticated.</li>
+          <li><b>New failure modes appear:</b> infinite loops and agents talking past each other are the price of coordination.</li>
+        </ul>
+        <details class="quiz">
+          <summary><span class="q">Quick check — what's the single biggest mistake teams make with multi-agent systems?</span><span class="toggle font-mono"></span></summary>
+          <div class="a">Reaching for one too early, because decomposing a task into "specialist agents" feels more advanced than it actually needs to be — at the cost of latency, spend, and debuggability.</div>
+        </details>
+        <div class="markrow"><label><input aria-label="Mark Phase 07 as understood" data-phase="p7" type="checkbox"/><span>Mark as understood</span></label></div>
+      </section>
+
+      <section class="phase" id="p8" data-title="Guardrails & LLMOps">
+        <div class="phase-eyebrow font-mono">PHASE 08 · WEEKS 23–24</div>
+        <h2>Guardrails &amp; LLMOps</h2>
+        <div class="bigidea"><span class="tag">THE BIG IDEA</span>Seatbelts, airbags, and a black-box flight recorder are three different safety systems for three different moments of failure — not one generic "safety layer."</div>
+        <p class="lede">A demo that works is not a system. A system is a demo plus a measured failure rate, a way to keep that rate below a threshold, and instrumentation that tells you the moment it drifts — with numbers, not vibes.</p>
+        <ul class="concepts">
+          <li><b>Input guardrails</b> catch bad requests before they cost you a single token.</li>
+          <li><b>Output guardrails</b> check the answer is grounded and safe before it reaches the user.</li>
+          <li><b>Observability</b> turns "it feels reliable" into a dashboard you can actually trust.</li>
+        </ul>
+        <details class="quiz">
+          <summary><span class="q">Quick check — why split guardrails into layers instead of one big safety check?</span><span class="toggle font-mono"></span></summary>
+          <div class="a">Because the three problems have wildly different speed and cost budgets — blocking obvious prompt injection needs to happen in under a millisecond before you've spent a token, while checking whether an answer is factually grounded can reasonably take a second and a second model call.</div>
+        </details>
+        <div class="markrow"><label><input aria-label="Mark Phase 08 as understood" data-phase="p8" type="checkbox"/><span>Mark as understood</span></label></div>
+      </section>
+
+      <section class="phase" id="p9" data-title="Cloud Infrastructure & Deployment">
+        <div class="phase-eyebrow font-mono">PHASE 09 · WEEKS 25–26</div>
+        <h2>Cloud Infrastructure &amp; Deployment</h2>
+        <div class="bigidea"><span class="tag">THE BIG IDEA</span>Moving from a science-fair project on a folding table to a real store that survives a Black Friday rush.</div>
+        <p class="lede">An agent that only runs on your laptop is a demo. A product survives a traffic spike, a rotated API key, a runaway tool call, and a finance team asking why the token bill tripled last month — and every one of those is an infrastructure decision, not a modeling one.</p>
+        <ul class="concepts">
+          <li><b>Match storage and compute to the job</b> — the wrong choice creates cost and latency problems that are expensive to unwind later.</li>
+          <li><b>Stream responses</b> so users see progress instead of staring at a blank spinner.</li>
+          <li><b>Watch the cost meter</b> as closely as you watch uptime — token spend can run away silently.</li>
+        </ul>
+        <details class="quiz">
+          <summary><span class="q">Quick check — what breaks first when a prototype meets real traffic?</span><span class="toggle font-mono"></span></summary>
+          <div class="a">Usually not the model — it's the surrounding plumbing: no timeout handling, no rate limiting, secrets hard-coded instead of managed, and no plan for what happens when a dependency is briefly down.</div>
+        </details>
+        <div class="markrow"><label><input aria-label="Mark Phase 09 as understood" data-phase="p9" type="checkbox"/><span>Mark as understood</span></label></div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <div class="companion"><b>Want the full depth?</b> Every phase above has a full chapter in the companion textbook — hands-on labs, real code, protocol-level detail, six capstone builds, and a 60-term glossary.</div>
+    <div class="companion"><b>Sister volume:</b> <a href="https://claude.ai/code/artifact/4e685d55-f208-4505-b1ed-926b84d1232b" target="_blank" rel="noopener">MLOps &amp; Production ML Systems ↗</a> — from GPU internals to LLM inference engines.</div>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var phases = Array.prototype.slice.call(document.querySelectorAll("section.phase"));
+    var spineList = document.getElementById("spine-list");
+    var STORAGE_KEY = "agentic-field-guide-progress-v1";
+    var state = {};
+    try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) { state = {}; }
+
+    phases.forEach(function (sec, i) {
+      var id = sec.id;
+      var title = sec.getAttribute("data-title");
+      var li = document.createElement("li");
+      li.setAttribute("data-phase-nav", id);
+      var a = document.createElement("a");
+      a.href = "#" + id;
+      a.innerHTML = '<span class="n">0' + (i + 1) + '</span>' + title;
+      li.appendChild(a);
+      spineList.appendChild(li);
+
+      var checkbox = sec.querySelector('input[type="checkbox"]');
+      if (state[id]) checkbox.checked = true;
+      checkbox.addEventListener("change", function () {
+        state[id] = checkbox.checked;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        render();
+      });
+    });
+
+    function render() {
+      var done = 0;
+      phases.forEach(function (sec) {
+        var id = sec.id;
+        var navLi = document.querySelector('li[data-phase-nav="' + id + '"]');
+        var isDone = !!state[id];
+        if (isDone) done++;
+        if (navLi) navLi.setAttribute("data-done", isDone ? "true" : "false");
+      });
+      var pct = Math.round((done / phases.length) * 100);
+      document.getElementById("progress-fill").style.width = pct + "%";
+    }
+    render();
+  })();
+</script>
